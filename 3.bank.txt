@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract Bank {
+    mapping(address => uint) private balances;
+
+    // Deposit Ether in units (like 1000 wei, or treat it as a test number)
+    function deposit(uint _amount) public {
+        balances[msg.sender] += _amount;
+    }
+
+    // Withdraw Ether (simulated)
+    function withdraw(uint _amount) public {
+        require(balances[msg.sender] >= _amount, "Insufficient balance");
+        balances[msg.sender] -= _amount;
+    }
+
+    // Check balance
+    function getBalance() public view returns (uint) {
+        return balances[msg.sender];
+    }
+}

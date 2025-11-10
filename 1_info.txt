@@ -1,0 +1,226 @@
+Excellent question 👍 — this practical is a **common machine learning regression lab**, and teachers/examiners usually ask **conceptual and result-based questions** related to each stage.
+
+Here’s a complete list of **important viva / exam questions** you can expect, along with **short, clear answers** for each one 👇
+
+---
+
+## 🧠 **Important Questions from Uber Fare Prediction Practical**
+
+---
+
+### 🔹 **1. What is the main objective of this practical?**
+
+**Answer:**
+The main objective is to build a **machine learning model** that can **predict the fare of an Uber ride** based on inputs like pickup location, drop-off location, time, and distance.
+
+---
+
+### 🔹 **2. What type of machine learning problem is this?**
+
+**Answer:**
+It is a **regression problem**, because the output (fare amount) is a **continuous numerical value**, not a category.
+
+---
+
+### 🔹 **3. Which algorithms are used in this practical?**
+
+**Answer:**
+Two regression algorithms are used:
+
+* **Linear Regression**
+* **Random Forest Regression**
+
+---
+
+### 🔹 **4. What is data preprocessing? Why is it important?**
+
+**Answer:**
+**Data preprocessing** means cleaning and preparing raw data before training.
+It includes removing missing values, converting data types, handling outliers, and creating new features.
+It’s important because **clean data helps models learn better and give accurate predictions**.
+
+---
+
+### 🔹 **5. What is feature engineering? Give examples from this practical.**
+
+**Answer:**
+Feature engineering is the process of **creating new meaningful features** from raw data to improve model accuracy.
+Examples:
+
+* Calculating **distance_km** from pickup and drop-off coordinates.
+* Extracting **hour, day, month, and weekend flag** from pickup time.
+
+---
+
+### 🔹 **6. What are outliers and why do we remove them?**
+
+**Answer:**
+Outliers are **extreme or abnormal data values** that differ greatly from the rest of the data.
+For example, a fare of ₹1000 for a 2 km ride.
+We remove them because they can **distort model training** and lead to inaccurate predictions.
+
+---
+
+### 🔹 **7. How do you detect or remove outliers?**
+
+**Answer:**
+We use the **IQR (Interquartile Range)** method:
+
+* Calculate Q1 (25th percentile) and Q3 (75th percentile)
+* IQR = Q3 - Q1
+* Remove values outside the range `[Q1 - 1.5*IQR, Q3 + 1.5*IQR]`
+
+---
+
+### 🔹 **8. What is correlation? Why is it checked?**
+
+**Answer:**
+Correlation measures how strongly two variables are related.
+For example, **distance** has a strong positive correlation with **fare** — as distance increases, fare increases.
+We check it to identify which features are most important for fare prediction.
+
+---
+
+### 🔹 **9. What is Linear Regression?**
+
+**Answer:**
+Linear Regression is a simple algorithm that assumes a **straight-line relationship** between input variables (like distance, time) and output (fare).
+It tries to fit the best possible line through the data points.
+
+Equation:
+[
+y = m_1x_1 + m_2x_2 + ... + b
+]
+
+---
+
+### 🔹 **10. What is Random Forest Regression?**
+
+**Answer:**
+Random Forest is an **ensemble model** made up of many decision trees.
+It takes the **average of multiple trees’ predictions** to give a more accurate and stable result.
+It performs better than Linear Regression when relationships are **nonlinear** or complex.
+
+---
+
+### 🔹 **11. What is train-test split and why is it done?**
+
+**Answer:**
+We split the dataset into:
+
+* **Training set:** To train the model
+* **Testing set:** To evaluate model performance
+
+Common split = 80% train, 20% test.
+This helps check how well the model performs on unseen data.
+
+---
+
+### 🔹 **12. What is StandardScaler and why is it used?**
+
+**Answer:**
+`StandardScaler` scales the features so that they have a **mean of 0** and **standard deviation of 1**.
+It’s important for models like Linear Regression that are sensitive to large value differences among features.
+
+---
+
+### 🔹 **13. What is a Pipeline in Scikit-Learn?**
+
+**Answer:**
+A **Pipeline** combines multiple steps (like scaling + model training) into one single object.
+Example:
+
+```python
+Pipeline([('scaler', StandardScaler()), ('lr', LinearRegression())])
+```
+
+It makes code cleaner, easier to manage, and ensures that scaling is applied consistently.
+
+---
+
+### 🔹 **14. What metrics are used to evaluate the models?**
+
+**Answer:**
+
+* **R² Score:** Shows how much of the variance in fare is explained by the model (closer to 1 = better).
+* **RMSE (Root Mean Squared Error):** Measures average error; penalizes large mistakes.
+* **MAE (Mean Absolute Error):** Average of absolute differences between predicted and actual fares.
+
+---
+
+### 🔹 **15. Which model performed better and why?**
+
+**Answer:**
+Typically, **Random Forest Regression** performs better because it:
+
+* Handles nonlinear relationships.
+* Is more robust to outliers.
+* Reduces overfitting using multiple trees.
+
+Example result:
+
+| Model             | R²   | RMSE | MAE  |
+| ----------------- | ---- | ---- | ---- |
+| Linear Regression | 0.72 | 3.85 | 2.45 |
+| Random Forest     | 0.89 | 2.10 | 1.35 |
+
+---
+
+### 🔹 **16. What is RMSE? How is it calculated?**
+
+**Answer:**
+RMSE (Root Mean Squared Error) =
+[
+\sqrt{\frac{1}{n}\sum_{i=1}^n (y_{actual} - y_{predicted})^2}
+]
+It measures the **average magnitude of error** between actual and predicted values.
+Lower RMSE means better accuracy.
+
+---
+
+### 🔹 **17. What is R² Score?**
+
+**Answer:**
+R² (Coefficient of Determination) measures how well the model explains the variation in target variable.
+Formula:
+[
+R^2 = 1 - \frac{SS_{res}}{SS_{tot}}
+]
+(Closer to 1 means the model fits the data better.)
+
+---
+
+### 🔹 **18. What is the difference between Linear Regression and Random Forest Regression?**
+
+| Feature                | Linear Regression    | Random Forest Regression            |
+| ---------------------- | -------------------- | ----------------------------------- |
+| Type                   | Simple, linear model | Ensemble of multiple decision trees |
+| Handles nonlinear data | ❌ No                 | ✅ Yes                               |
+| Sensitive to outliers  | ✅ Yes                | ❌ No                                |
+| Interpretability       | Easy to interpret    | Harder to interpret                 |
+| Accuracy               | Moderate             | High                                |
+
+---
+
+### 🔹 **19. What did you learn from this experiment?**
+
+**Answer:**
+I learned how to:
+
+* Clean and prepare real-world data.
+* Engineer new features like distance and time.
+* Train and evaluate regression models.
+* Compare Linear and Random Forest algorithms using performance metrics.
+
+---
+
+### 🔹 **20. What conclusion can you write?**
+
+**Answer:**
+
+> The Random Forest Regression model performed better than Linear Regression for predicting Uber fares.
+> It achieved a higher R² score and lower RMSE and MAE values, meaning it can more accurately predict ride prices based on distance and time-related features.
+
+---
+
+Would you like me to create a **one-page viva summary sheet (ready to print)** — with all these questions and answers formatted neatly for quick revision before your practical exam?

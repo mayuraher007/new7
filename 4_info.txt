@@ -1,0 +1,134 @@
+Sure 👍 — here are only the **Oral / Viva Questions and Answers** for the practical:
+**“Implement Gradient Descent Algorithm to find the local minima of a function.”**
+
+---
+
+## 🗣️ ORAL / VIVA QUESTIONS AND ANSWERS
+
+---
+
+### 🔹 **Basic Questions**
+
+**Q1. What is Gradient Descent?**
+A1. Gradient Descent is an optimization algorithm used to minimize a function by iteratively moving in the direction of the steepest descent, i.e., opposite to the gradient.
+
+---
+
+**Q2. What is a gradient?**
+A2. The gradient is the derivative (slope) of a function that shows the rate and direction of change.
+
+---
+
+**Q3. What is the formula for Gradient Descent?**
+A3.
+[
+x_{\text{new}} = x_{\text{old}} - \alpha \times f'(x_{\text{old}})
+]
+where α is the learning rate.
+
+---
+
+**Q4. What does the learning rate (α) control?**
+A4. It controls the **step size** of each update.
+If α is too small → slow convergence.
+If α is too large → may overshoot the minimum.
+
+---
+
+**Q5. What happens if the learning rate is too high or too low?**
+A5.
+
+* Too high → algorithm may diverge.
+* Too low → algorithm becomes slow.
+
+---
+
+**Q6. What is local minimum vs global minimum?**
+A6.
+
+* **Local minimum:** The lowest point in a small region.
+* **Global minimum:** The absolute lowest point of the entire function.
+
+---
+
+**Q7. Why is Gradient Descent important in Machine Learning?**
+A7. Because most ML algorithms (like neural networks, regression, etc.) use gradient descent to minimize the **loss function** and improve model accuracy.
+
+---
+
+**Q8. How do you know when to stop gradient descent?**
+A8. When the change in x or the gradient becomes very small, or when the maximum number of iterations is reached.
+
+---
+
+**Q9. What is the derivative of (x + 3)²?**
+A9.
+[
+f'(x) = 2(x + 3)
+]
+
+---
+
+**Q10. What is the minimum point of y = (x + 3)²?**
+A10.
+At ( x = -3 ), the function reaches its minimum value ( f(x) = 0 ).
+
+---
+
+### 🔹 **Programming Questions**
+
+**Q11. Why do we store x values in a list in the code?**
+A11. To visualize how x changes in each iteration and plot the descent path.
+
+---
+
+**Q12. What does `matplotlib` do in this experiment?**
+A12. It’s used to plot the function and show the descent path visually.
+
+---
+
+**Q13. What happens if you start from a different initial x?**
+A13. The algorithm will still converge to the same minimum because it’s a convex function.
+
+---
+
+### 🔹 **Conceptual Questions**
+
+**Q14. Can Gradient Descent find global minima in all functions?**
+A14. No. For **non-convex** functions, it may get stuck in **local minima**.
+
+---
+
+**Q15. What are the types of Gradient Descent?**
+A15.
+
+* **Batch Gradient Descent**
+* **Stochastic Gradient Descent (SGD)**
+* **Mini-Batch Gradient Descent**
+
+---
+
+**Q16. What is convergence in Gradient Descent?**
+A16. Convergence means the algorithm has reached a point where further updates cause negligible change — indicating a minimum.
+
+---
+
+**Q17. Why do we take a negative gradient?**
+A17. Because we move in the direction of **decreasing function value**, which is opposite to the gradient direction.
+
+---
+
+**Q18. What happens if the function is not differentiable?**
+A18. Gradient Descent cannot be applied directly since it requires the derivative (slope) of the function.
+
+---
+
+**Q19. In this example, what is the final output?**
+A19. The local minimum is found at **x = -3**, where **f(x) = 0**.
+
+---
+
+**Q20. What is the purpose of this experiment?**
+A20. To understand how Gradient Descent iteratively minimizes a function and to visualize how the algorithm approaches the minimum point.
+
+---

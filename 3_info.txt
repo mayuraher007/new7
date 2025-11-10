@@ -1,0 +1,138 @@
+Excellent question 👍
+
+Here’s a **complete guide** to what can be asked in **orals/viva** for this practical:
+(“Bank Customer Churn Prediction using Neural Network”)
+
+---
+
+## 🎯 **Conceptual (Theory) Questions**
+
+### 🔹 About the Problem:
+
+1. What is **customer churn**?
+   → It means when a customer stops using a company’s service (leaves the bank).
+
+2. What is the **goal** of this experiment?
+   → To build a neural network that predicts whether a customer will leave the bank or not.
+
+3. What type of problem is this — classification or regression?
+   → Binary classification (Leave = 1, Stay = 0).
+
+4. What are the **input features** in this dataset?
+   → CreditScore, Geography, Gender, Age, Tenure, Balance, NumOfProducts, etc.
+
+5. What is the **target/output variable**?
+   → `Exited` (0 = Not Left, 1 = Left).
+
+---
+
+## ⚙️ **Questions on Each Step in Code**
+
+### 🔹 Step 1: Importing Libraries
+
+* Why do we import pandas, sklearn, and numpy?
+  → For data handling, model creation, and evaluation.
+
+### 🔹 Step 2: Loading the Dataset
+
+* How do you load a dataset in Python?
+  → Using `pd.read_csv()` function.
+
+* What is the shape of the dataset?
+  → It has 10,000 rows and 14 columns.
+
+### 🔹 Step 3: Feature Selection
+
+* Why do we drop columns like CustomerId, Surname, and RowNumber?
+  → They are identifiers, not useful for prediction.
+
+### 🔹 Step 4: Encoding
+
+* What is **one-hot encoding**?
+  → It converts categorical text data (like Geography, Gender) into numeric format using dummy variables.
+
+### 🔹 Step 5: Train-Test Split
+
+* Why do we split the data?
+  → To test how the model performs on unseen data.
+  (80% for training, 20% for testing)
+
+### 🔹 Step 6: Normalization
+
+* Why do we use `StandardScaler()`?
+  → To scale all numeric features so they are on a similar range for better model performance.
+
+### 🔹 Step 7: Neural Network Model
+
+* What is an **MLPClassifier**?
+  → It stands for Multi-Layer Perceptron, a basic neural network model in scikit-learn.
+
+* What does `hidden_layer_sizes=(32,16)` mean?
+  → Two hidden layers: first with 32 neurons, second with 16.
+
+* What is the **activation function** used?
+  → By default, it uses **ReLU** (Rectified Linear Unit).
+
+* What optimizer does it use?
+  → The **Adam optimizer** by default (a variant of stochastic gradient descent).
+
+### 🔹 Step 8: Model Training
+
+* What is `.fit()` used for?
+  → To train the model on the training data.
+
+* Why do we get a “ConvergenceWarning”?
+  → It means the model did not reach an optimal solution in the default 200 iterations — we can increase `max_iter` if needed.
+
+### 🔹 Step 9: Prediction
+
+* What does `.predict()` do?
+  → It predicts churn (0 or 1) for test data.
+
+### 🔹 Step 10: Evaluation
+
+* What does the **accuracy** represent?
+  → The percentage of correct predictions.
+
+* What is a **confusion matrix**?
+  → A table showing true positives, false positives, true negatives, and false negatives.
+
+* What are **precision**, **recall**, and **f1-score**?
+  →
+
+  * Precision: Correct positive predictions out of total predicted positives.
+  * Recall: Correct positive predictions out of actual positives.
+  * F1-score: Harmonic mean of precision and recall.
+
+---
+
+## 🧠 **Advanced / Deep Questions**
+
+1. What is the difference between **MLPClassifier** and **TensorFlow/Keras Neural Networks**?
+   → MLPClassifier is a simpler built-in version of a neural network in scikit-learn, while TensorFlow/Keras are more powerful and customizable.
+
+2. Why do we use **normalization** before neural networks?
+   → Because NN performance depends heavily on the scale of input data.
+
+3. What are the **hyperparameters** you can tune in MLPClassifier?
+   → Number of layers, neurons, activation function, learning rate, max_iter, etc.
+
+4. What is **overfitting**?
+   → When the model performs well on training data but poorly on test data.
+
+5. How can you prevent overfitting?
+   → Use dropout, early stopping, or increase data.
+
+---
+
+## 📊 **Practical Output Questions**
+
+1. What accuracy did you get?
+   → Around **85–87%**.
+
+2. How many customers actually left the bank in your test set?
+   → Can be seen in the confusion matrix (sum of bottom row).
+
+3. What is the meaning of “hidden layer”?
+   → The layer between input and output where feature transformations occur.
+
